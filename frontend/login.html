@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In | Supply365 WIM</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/portal.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body class="portal login-page">
+  <header class="banner" role="banner">
+    <a class="brand" href="index.html" aria-label="Supply365 home">
+      <span class="brand-logo">supply<span class="brand-accent">365</span></span>
+      <span class="brand-title">Warehouse &amp; Inventory Management</span>
+    </a>
+  </header>
+
+  <main class="login-main">
+    <section class="login-card" aria-labelledby="loginTitle">
+      <div class="login-card-header">
+        <span class="login-logo" aria-hidden="true">supply<span class="brand-accent">365</span></span>
+        <h1 id="loginTitle">Employee sign in</h1>
+        <p>For supplier, procurement and internal employees.</p>
+      </div>
+
+      <div id="messages" class="messages" aria-live="polite"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="login-field">
+          <label for="email">Work email</label>
+          <input type="email" id="email" name="email" class="form-control" autocomplete="username"
+                 placeholder="name@company.com" aria-describedby="email-msg" required>
+          <div class="field-msg" id="email-msg" role="alert" hidden></div>
+        </div>
+
+        <div class="login-field">
+          <label for="password">Password</label>
+          <div class="password-group">
+            <input type="password" id="password" name="password" class="form-control"
+                   autocomplete="current-password" aria-describedby="password-msg" required>
+            <button type="button" class="password-toggle" id="togglePassword"
+                    aria-label="Show password" aria-pressed="false">Show</button>
+          </div>
+          <div class="field-msg" id="password-msg" role="alert" hidden></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary login-submit" id="signInBtn">
+          <span class="spinner" aria-hidden="true" hidden></span>
+          <span class="btn-label">Sign in</span>
+        </button>
+      </form>
+
+      <p class="login-footer">New supplier? <a href="register.html">Register your company</a></p>
+    </section>
+  </main>
+
+  <footer class="portal-footer">
+    <span>&copy; <span id="year"></span> Supply365 &middot; Warehouse &amp; Inventory Management</span>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/session.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

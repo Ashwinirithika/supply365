@@ -1,0 +1,72 @@
+/* Employee sign-in page (extends styles.css and portal.css) */
+.login-main {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 16px;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(129,181,161,.35), transparent 45%),
+    linear-gradient(135deg, #293e40 0%, #1f5f5b 60%, #2b7a6d 100%);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  background: #fff;
+  border-radius: 6px;
+  padding: 28px 28px 22px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+.login-card-header { text-align: center; margin-bottom: 18px; }
+.login-logo { font-size: 26px; font-weight: 600; letter-spacing: -.5px; color: var(--banner-bg); }
+.login-card h1 { margin: 6px 0 4px; font-size: 20px; font-weight: 600; color: var(--label); }
+.login-card-header p { margin: 0; color: var(--text-muted); }
+
+.login-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+.login-field label { font-weight: 600; color: var(--label); }
+.login-field .form-control { height: 36px; font-size: 14px; }
+
+.password-group { position: relative; display: flex; }
+.password-group .form-control { padding-right: 62px; }
+.password-toggle {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  bottom: 4px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+.password-toggle:hover { background: #eef4fd; }
+.password-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+
+.login-submit {
+  width: 100%;
+  height: 38px;
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.login-submit .spinner {
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+  border-color: rgba(255,255,255,.45);
+  border-top-color: #fff;
+}
+
+.login-footer { margin: 16px 0 0; text-align: center; color: var(--text-muted); }
+.login-footer a { color: var(--primary); font-weight: 600; text-decoration: none; }
+.login-footer a:hover { text-decoration: underline; }
+
+.login-page .portal-footer { margin-top: 0; }

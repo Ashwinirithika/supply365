@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supplier Portal | Supply365 WIM</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body class="portal">
+  <header class="banner" role="banner">
+    <a class="brand" href="index.html" aria-label="Supply365 home">
+      <span class="brand-logo">supply<span class="brand-accent">365</span></span>
+      <span class="brand-title">Supplier Portal</span>
+    </a>
+    <nav class="portal-links" aria-label="Portal">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="register.html">Register</a>
+      <span class="disabled" title="Coming soon">Knowledge</span>
+    </nav>
+    <div class="banner-actions">
+      <a class="btn portal-signin" href="login.html">Sign in</a>
+    </div>
+  </header>
+
+  <main class="portal-main">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-inner">
+        <h1 id="heroTitle">Welcome to the Supply365 Supplier Portal</h1>
+        <p>Partner with our warehouses. Register your company, set up your administrator account and start managing orders and inventory with us.</p>
+        <label class="hero-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="search" id="serviceSearch" placeholder="How can we help? Search services" aria-label="Search services">
+        </label>
+      </div>
+    </section>
+
+    <section class="portal-section" aria-labelledby="servicesTitle">
+      <h2 id="servicesTitle" class="portal-heading">Supplier services</h2>
+      <div class="tiles" id="tiles">
+        <a class="tile tile-primary" href="register.html" data-keywords="register supplier company onboarding new sign up vendor">
+          <span class="tile-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 21V9l6-4v4l6-4v4l6-4v16z"/><path d="M7 17h2M11 17h2M15 17h2"/></svg>
+          </span>
+          <span class="tile-body">
+            <span class="tile-title">Register Supplier Company</span>
+            <span class="tile-desc">New supplier? Submit your company details to start onboarding. An admin account will be created and credentials emailed to you.</span>
+          </span>
+          <span class="tile-cta">Start registration
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <a class="tile" href="login.html" data-keywords="sign in login dashboard account employee">
+          <span class="tile-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+          </span>
+          <span class="tile-body">
+            <span class="tile-title">Supplier Sign In</span>
+            <span class="tile-desc">Access your supplier dashboard to manage catalog, orders and invoices.</span>
+          </span>
+          <span class="tile-cta">Sign in
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <div class="tile disabled" aria-disabled="true" data-keywords="track status onboarding request approval">
+          <span class="tile-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 12h4l3 7 4-14 3 7h2"/></svg>
+          </span>
+          <span class="tile-body">
+            <span class="tile-title">Track Onboarding Status</span>
+            <span class="tile-desc">Check the review and approval status of your registration request.</span>
+          </span>
+          <span class="badge">Coming soon</span>
+        </div>
+
+        <div class="tile disabled" aria-disabled="true" data-keywords="help knowledge faq support contact">
+          <span class="tile-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>
+          </span>
+          <span class="tile-body">
+            <span class="tile-title">Help &amp; Knowledge</span>
+            <span class="tile-desc">Browse FAQs and guides on supplier onboarding and portal usage.</span>
+          </span>
+          <span class="badge">Coming soon</span>
+        </div>
+      </div>
+      <p class="no-results" id="noResults" hidden>No services match your search.</p>
+    </section>
+
+    <section class="portal-section" aria-labelledby="stepsTitle">
+      <h2 id="stepsTitle" class="portal-heading">How supplier onboarding works</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-num">1</span>
+          <span class="step-title">Register company</span>
+          <span class="step-desc">Fill in company, tax, supplier and payment details.</span>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <span class="step-title">Admin account created</span>
+          <span class="step-desc">We create an administrator user for your company.</span>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <span class="step-title">Credentials emailed</span>
+          <span class="step-desc">Login credentials are sent to the admin work email.</span>
+        </li>
+        <li>
+          <span class="step-num">4</span>
+          <span class="step-title">Sign in to dashboard</span>
+          <span class="step-desc">Manage your company from the supplier dashboard.</span>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="portal-footer">
+    <span>&copy; <span id="year"></span> Supply365 &middot; Warehouse &amp; Inventory Management</span>
+  </footer>
+
+  <script src="js/home.js"></script>
+</body>
+</html>

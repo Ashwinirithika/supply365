@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Procurement Dashboard | Supply365 WIM</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body data-platform="procurement" hidden>
+  <header class="banner" role="banner">
+    <button class="banner-icon nav-toggle" id="navToggle" aria-label="Toggle application navigator" aria-expanded="true" aria-controls="navigator">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <a class="brand" href="procurement-dashboard.html" aria-label="Supply365 dashboard">
+      <span class="brand-logo">supply<span class="brand-accent">365</span></span>
+      <span class="brand-title">Procurement Workspace</span>
+    </a>
+    <div class="banner-actions">
+      <span class="user-chip" id="userChip">
+        <span class="avatar" id="userAvatar" aria-hidden="true"></span>
+        <span class="user-name" id="userName"></span>
+      </span>
+      <button class="btn banner-btn" type="button" id="signOutBtn">Sign out</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="navigator" id="navigator" aria-label="Application navigator">
+      <ul class="nav-tree" id="navTree"></ul>
+    </nav>
+
+    <main class="content" id="content">
+      <div class="form-header">
+        <div class="form-title">
+          <span class="form-table-name">Procurement Dashboard</span>
+          <span class="form-record-name" id="companyHeading"></span>
+        </div>
+      </div>
+
+      <div class="form-body dashboard-body">
+        <div>
+          <h1 class="welcome" id="welcome"></h1>
+          <p class="welcome-sub" id="welcomeSub"></p>
+        </div>
+
+        <div class="card-grid">
+          <section class="card" aria-labelledby="profileTitle">
+            <h2 class="card-title" id="profileTitle">My profile</h2>
+            <dl class="detail-list" id="profileDetails"></dl>
+          </section>
+          <section class="card" aria-labelledby="companyTitle">
+            <h2 class="card-title" id="companyTitle">Procurement company</h2>
+            <dl class="detail-list" id="companyDetails"></dl>
+          </section>
+          <section class="card" aria-labelledby="accessTitle">
+            <h2 class="card-title" id="accessTitle">My access</h2>
+            <dl class="detail-list" id="accessDetails"></dl>
+          </section>
+        </div>
+
+        <section class="form-section" aria-labelledby="permissionsTitle">
+          <h2 class="section-title" id="permissionsTitle">Permissions</h2>
+          <div class="permission-groups" id="permissions"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/session.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
