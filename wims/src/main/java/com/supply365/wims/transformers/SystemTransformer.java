@@ -1,12 +1,16 @@
 package com.supply365.wims.transformers;
 
+import com.supply365.common.models.Employee;
+import com.supply365.common.models.Role;
 import com.supply365.common.models.SupplierCompany;
 import com.supply365.common.utilities.SystemUtility;
 import com.supply365.wims.dtos.requests.SupplierCompanyRegistrationRequest;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
+import java.util.List;
 
 public class SystemTransformer {
     /**
@@ -53,7 +57,35 @@ public class SystemTransformer {
 
     }
 
-
+    /**
+     * Work for this function map supplier company details to admin employee -> becuase this auto created account.
+     * @param supplierCompany
+     * @return
+     */
+    public static Employee transformCompanyToAdminEmployee(SupplierCompany supplierCompany,
+                                                           Role role){
+        Employee employee = new Employee();
+        employee.setEmployeeId(SystemUtility.generateId("EMPLOYEE"));
+        employee.setDesignation("System Administrator");
+        employee.setSupplierCompany(supplierCompany);
+        employee.setRoles(List.of(role));
+        employee.setJoiningDate(LocalDate.now(ZoneOffset.UTC));
+        employee.setUserId(SystemUtility.generateId("USER"));
+        employee.setWorkEmail(supplierCompany.getCompanyEmail());
+        employee.setPersonalEmail(supplierCompany.getCompanyEmail());
+        employee.setPassword(SystemUtility.generateRandomPassword(10));
+        employee.setPhoneNumber(supplierCompany.getContactNumber());
+        employee.setAddress(supplierCompany.getAddress());
+        employee.setCreatedAt(LocalDateTime.now(ZoneOffset.UTC));
+        employee.setUpdatedAt(LocalDateTime.now(ZoneOffset.UTC));
+        employee.setCreatedBy("SYSTEM");
+        employee.setUpdatedBy("SYSTEM");
+        employee.setActivities(new ArrayList<>());
+        return employee;
     }
+
+
+
+}
 
 

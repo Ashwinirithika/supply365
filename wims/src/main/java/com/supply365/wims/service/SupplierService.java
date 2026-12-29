@@ -5,7 +5,10 @@ import com.supply365.common.models.Employee;
 import com.supply365.common.models.Role;
 import com.supply365.common.models.SupplierCompany;
 import com.supply365.common.repos.ActivityRepo;
+import com.supply365.common.repos.EmployeeRepo;
 import com.supply365.common.repos.SupplierCompanyRepo;
+import com.supply365.common.services.ActivityService;
+import com.supply365.common.services.RoleService;
 import com.supply365.wims.dtos.requests.SupplierCompanyRegistrationRequest;
 import com.supply365.wims.transformers.SystemTransformer;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,12 +22,23 @@ public class SupplierService {
 
     private SupplierCompanyRepo supplierCompanyRepo;
     private ActivityRepo activityRepo;
+    private RoleService roleService;
+    private ActivityService activityService;
+    private EmployeeRepo employeeRepo;
+
+
 
     @Autowired
     public SupplierService(SupplierCompanyRepo supplierCompanyRepo,
-                           ActivityRepo activityRepo){
+                           ActivityRepo activityRepo,
+                           RoleService roleService,
+                           ActivityService activityService,
+                           EmployeeRepo employeeRepo){
         this.supplierCompanyRepo = supplierCompanyRepo;
         this.activityRepo = activityRepo;
+        this.roleService = roleService;
+        this.activityService = activityService;
+        this.employeeRepo = employeeRepo;
     }
 
     public SupplierCompany saveOrUpdate(SupplierCompany supplierCompany, String action, String performer){
@@ -47,7 +61,20 @@ public class SupplierService {
 
         supplierCompany = this.saveOrUpdate(supplierCompany, "CREATE", "SYSTEM");
 
-        return  supplierCompany;
+        Employee admin = this.createAdminEmployeeForSupplier(supplierCompany);
+        return supplierCompany;
+
+    }
+
+
+        public Employee createAdminEmployeeForSupplier(SupplierCompany supplierCompany){
+            Role adminRole = roleService.createAdminRoleForCompany(supplierCompany.getLegalName(), "SUPPLIER_COMPANY");
+            Employee admin = SystemTransformer.transformCompanyToAdminEmployee(supplierCompany, adminRole);
+            Activity activity = activityService.createActivity("SYSTEM", "CREATE");
+            admin.getActivities().add(activity);
+            return employeeRepo.save(admin);
+        }
+
 
 
 
@@ -55,4 +82,4 @@ public class SupplierService {
     }
 
 
-}
+
